@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manufaktur BBPVP Serang</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --navy: #0b1654;
+    --ink: #060b2e;
+    --pill: #dfe3ee;
+    --accent: #8fb0ff;
+    --steel: #4f77a8;
+    --white: #ffffff;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    min-height: 100vh;
+    color: var(--white);
+    background:
+        radial-gradient(70% 50% at 85% -5%, rgba(79, 119, 168, .55), transparent 70%),
+        radial-gradient(60% 45% at -10% 100%, rgba(127, 147, 196, .28), transparent 70%),
+        var(--navy);
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* watermark besar seperti di website utama */
+.watermark {
+    position: fixed;
+    left: -2vw;
+    bottom: -1vw;
+    z-index: 0;
+    pointer-events: none;
+    user-select: none;
+    font-weight: 800;
+    font-size: clamp(4rem, 17vw, 12rem);
+    line-height: .8;
+    letter-spacing: -2px;
+    white-space: nowrap;
+    color: rgba(255, 255, 255, .05);
+}
+
+.container {
+    position: relative;
+    z-index: 1;
+    width: min(100% - 36px, 700px);
+    margin: auto;
+    padding: 56px 0 34px;
+}
+
+/* ===== PROFIL ===== */
+.profile {
+    text-align: center;
+    margin-bottom: 52px;
+    animation: fadeUp .7s ease both;
+}
+
+.logo {
+    width: 88px;
+    height: 88px;
+    margin: 0 auto 24px;
+    display: grid;
+    place-items: center;
+    border-radius: 26px;
+    background: rgba(255, 255, 255, .08);
+    border: 1px solid rgba(255, 255, 255, .14);
+    color: var(--accent);
+}
+.logo img {
+    width: 54px;
+    height: 54px;
+    object-fit: contain;
+    animation: spin 40s linear infinite;
+}
+.logo svg.fallback { display: none; width: 44px; height: 44px; }
+.logo.no-img img { display: none; }
+.logo.no-img svg.fallback { display: block; animation: spin 40s linear infinite; }
+
+.eyebrow {
+    display: block;
+    font-size: .75rem;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    line-height: 1.7;
+}
+
+.profile h1 {
+    font-size: clamp(2.8rem, 11.5vw, 5rem);
+    font-weight: 800;
+    letter-spacing: -.04em;
+    line-height: 1.02;
+    margin: 16px 0 18px;
+}
+.profile h1 span { color: var(--accent); }
+
+.profile > p {
+    max-width: 440px;
+    margin: 0 auto;
+    font-weight: 500;
+    font-size: .95rem;
+    line-height: 1.7;
+    opacity: .75;
+}
+ h2 {
+    font-size: 30px;
+text-align: center;
+    font-weight: 800;
+    letter-spacing: -.04em;
+    line-height: 1.02;
+    margin: 70px 30px;
+}
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 26px;
+}
+.social-links a {
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 999px;
+    border: 1.5px solid rgba(255, 255, 255, .75);
+    transition: background .2s, color .2s, transform .2s;
+}
+.social-links a:hover { background: #fff; color: var(--navy); transform: translateY(-3px); }
+.social-links svg { width: 20px; height: 20px; }
+
+/* ===== JUDUL SECTION ===== */
+.section-heading { text-align: center; margin-bottom: 28px; }
+.section-heading h2 {
+    font-size: clamp(2.1rem, 6.5vw, 3.2rem);
+    font-weight: 700;
+    letter-spacing: -.03em;
+    line-height: 1.1;
+    margin: 8px 0 8px;
+}
+.section-heading p { font-weight: 500; font-size: 1rem; opacity: .75; }
+
+/* ===== KARTU LINK ===== */
+.link-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+}
+
+.link-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+    padding: 22px 20px;
+    min-height: 200px;
+    color: var(--navy);
+    text-decoration: none;
+    border-radius: 22px;
+    background: #fff;
+    border: 1px solid #fff;
+    box-shadow: 0 14px 30px -18px rgba(0, 0, 0, .55);
+    transition: transform .3s, border-color .3s, box-shadow .3s;
+    animation: fadeUp .6s ease backwards;
+}
+.link-card:hover,
+.link-card:focus-visible {
+    transform: translateY(-6px);
+    border-color: var(--accent);
+    box-shadow: 0 26px 44px -18px rgba(0, 0, 0, .7);
+    outline: none;
+}
+
+.card-icon {
+    width: 50px;
+    height: 50px;
+    display: grid;
+    place-items: center;
+    border-radius: 16px;
+    background: #e6ecff;
+    color: var(--navy);
+}
+.card-icon svg { width: 24px; height: 24px; }
+
+.card-content { margin-top: auto; }
+.card-content h3 {
+    font-size: 1.35rem;
+    font-weight: 800;
+    letter-spacing: -.03em;
+    line-height: 1.15;
+    margin-bottom: 10px;
+}
+.card-content p {
+    font-size: .85rem;
+    font-weight: 500;
+    line-height: 1.6;
+    color: #4a5575;
+}
+
+.arrow {
+    position: absolute;
+    top: 20px;
+    right: 18px;
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--navy);
+    color: #fff;
+    transition: transform .3s, background .3s;
+}
+.arrow svg { width: 16px; height: 16px; }
+.link-card:hover .arrow,
+.link-card:focus-visible .arrow { background: var(--steel); transform: translate(3px, -3px); }
+
+.link-card:nth-child(2) { animation-delay: .08s; }
+.link-card:nth-child(3) { animation-delay: .16s; }
+.link-card:nth-child(4) { animation-delay: .24s; }
+
+/* ===== FOOTER ===== */
+footer { text-align: center; margin-top: 52px; }
+.footer-line {
+    width: 46px;
+    height: 3px;
+    border-radius: 10px;
+    background: var(--accent);
+    margin: 0 auto 18px;
+}
+footer p { font-size: .8rem; font-weight: 700; }
+footer span { display: block; margin-top: 6px; font-size: .75rem; font-weight: 500; opacity: .6; }
+
+/* ===== TOAST (link belum tersedia) ===== */
+.toast {
+    position: fixed;
+    left: 50%;
+    bottom: 28px;
+    z-index: 5;
+    transform: translate(-50%, 20px);
+    padding: 12px 22px;
+    border-radius: 999px;
+    background: var(--pill);
+    color: var(--navy);
+    font-weight: 800;
+    font-size: .85rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .3s, transform .3s;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* ===== ANIMASI ===== */
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: none; }
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+    .profile, .link-card, .logo img, .logo svg.fallback { animation: none; }
+}
+
+/* ===== RESPONSIF ===== */
+@media (max-width: 480px) {
+    .container { width: min(100% - 28px, 420px); padding-top: 42px; }
+    .profile { margin-bottom: 40px; }
+    .logo { width: 76px; height: 76px; border-radius: 22px; }
+    .logo img { width: 46px; height: 46px; }
+    .link-grid { gap: 10px; }
+    .link-card { min-height: 205px; padding: 18px 15px; border-radius: 20px; }
+    .card-icon { width: 44px; height: 44px; border-radius: 14px; }
+    .card-icon svg { width: 21px; height: 21px; }
+    .card-content h3 { font-size: 1.12rem; }
+    .card-content p { font-size: .76rem; }
+    .arrow { top: 16px; right: 14px; width: 30px; height: 30px; }
+}
+@media (max-width: 340px) {
+    .link-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="watermark" aria-hidden="true">MANUFAKTUR</div>
+
+<main class="container">
+
+    <header class="profile">
+
+        <span class="eyebrow">Balai Besar Pelatihan Vokasi dan Produktivitas</span>
+
+        <h1>
+            Manufaktur<br>
+            <span>BBPVP Serang</span>
+        </h1>
+
+        <p>
+            Membangun SDM kompeten dan produktif melalui
+            pelatihan vokasi bidang manufaktur.
+        </p>
+
+    </header>
+
+    <section class="links-section">
+
+              <h2>
+            Website Manufaktur
+        </h2>
+
+
+        <div class="link-grid">
+
+            <!-- 1. WEBSITE UTAMA -->
+            <a href="https://manufakturbbpvpserang.vercel.app" target="_blank" rel="noopener" class="link-card">
+                <div class="card-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>
+                    </svg>
+                </div>
+                <div class="card-content">
+                    <h3>Website Utama</h3>
+                    <p>Website resmi Kejuruan Manufaktur BBPVP Serang</p>
+                </div>
+                <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+            </a>
+              <a href="https://manufakturbbpvpserang.vercel.app/testimoni.html" target="_blank" rel="noopener" class="link-card">
+                <div class="card-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>
+                    </svg>
+                </div>
+                <div class="card-content">
+                    <h3>Website Form Testimoni</h3>
+                    <p>Form Testimoni peserta pelatihan</p>
+                </div>
+                <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+            </a>
+              <a href="https://inventaris-manufaktur-bbpvpserang.vercel.app/" target="_blank" rel="noopener" class="link-card">
+                <div class="card-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>
+                    </svg>
+                </div>
+                <div class="card-content">
+                    <h3>Website Inventaris Barang</h3>
+                    <p>website Inventaris barang Pelatihan di kejuruan Manufaktur</p>
+                </div>
+                <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+            </a>
+              <a href="https://pelatihan-manufaktur-bbpvpserang.vercel.app/" target="_blank" rel="noopener" class="link-card">
+                <div class="card-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>
+                    </svg>
+                </div>
+                <div class="card-content">
+                    <h3>Website Data Peserta</h3>
+                    <p>Website Data Peserta Pelatihan di kejuruan Manufaktur</p>
+                </div>
+                <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+            </a>
+
+</div>
+            <h2>
+         Database & Setting
+        </h2>
+
+
+        <div class="link-grid">
+ 
+            <!-- 2. DATA INVENTARIS -->
+            <a href="https://docs.google.com/spreadsheets/d/1j7Do7vp_rPvH3vbdJ-69BWipw_ygNiFa-J22LMRm3Uk/edit?usp=drive_link" target="_blank" rel="noopener" class="link-card">
+                <div class="card-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/>
+                    </svg>
+                </div>
+                <div class="card-content">
+                    <h3>Database Inventaris</h3>
+                    <p>Database google sheet dari inventaris pelatihan</p>
+                </div>
+                <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+            </a>
+
+                        <a href="https://docs.google.com/spreadsheets/d/1dM4YsuvqNCwAblbOC65Ft6CYbEv1Fjgarc96rFYyKX4/edit?usp=drive_link" target="_blank" rel="noopener" class="link-card">
+                <div class="card-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/>
+                    </svg>
+                </div>
+                <div class="card-content">
+                    <h3>Database Peserta</h3>
+                    <p>Database google sheet dari Peserta Pelatihan.</p>
+                </div>
+                <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+            </a>
+
+            <!-- 3. DATA PESERTA -->
+            <a href="https://docs.google.com/spreadsheets/d/1meUIcxjj9O5D2PAaGFPPPKufjOvy1Y-NTsaUZNGNUKM/edit?usp=drive_link" target="_blank" rel="noopener" class="link-card">
+                <div class="card-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/>
+                        <circle cx="17.5" cy="9" r="2.5"/><path d="M17 14.2c2.6.2 4.5 2 4.5 4.8"/>
+                    </svg>
+                </div>
+                <div class="card-content">
+                    <h3>Setting Testimoni</h3>
+                    <p>Setting testimoni dari website manufaktur disini</p>
+                </div>
+                <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+            </a>
+
+                   <a href="https://docs.google.com/spreadsheets/d/1xlG1WK9s3c_uw7_1AfA9qqIlq3kioCX5N1kb1gUBbXc/edit?usp=drive_link" target="_blank" rel="noopener" class="link-card">
+                <div class="card-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/>
+                        <circle cx="17.5" cy="9" r="2.5"/><path d="M17 14.2c2.6.2 4.5 2 4.5 4.8"/>
+                    </svg>
+                </div>
+                <div class="card-content">
+                    <h3>Setting Pelatihan</h3>
+                    <p>Setting Pelatihan dari website manufaktur </p>
+                </div>
+                <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+            </a>
+
+            </div>
+            <h2>
+      File & Template
+        </h2>
+
+
+        <div class="link-grid">
+                       <a href="LINK_FILE_LOGO" target="_blank" rel="noopener" class="link-card">
+                <div class="card-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-9 9"/>
+                    </svg>
+                </div>
+                <div class="card-content">
+                    <h3>File Logo Manufaktur</h3>
+                    <p>Lihat dan unduh file logo resmi Manufaktur BBPVP Serang.</p>
+                </div>
+                <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+            </a>
+                       <a href="LINK_FILE_LOGO" target="_blank" rel="noopener" class="link-card">
+                <div class="card-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-9 9"/>
+                    </svg>
+                </div>
+                <div class="card-content">
+                    <h3>Template Jadwal & Laporan</h3>
+                    <p>Template Excel Jadwal & Laporan</p>
+                </div>
+                <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+            </a>
+
+
+        </div>
+
+    </section>
+
+    <footer>
+        <div class="footer-line"></div>
+        <p>&copy; 2026 Kejuruan Manufaktur BBPVP Serang</p>
+        <span>Kompeten &bull; Produktif &bull; Profesional</span>
+    </footer>
+
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite">Link halaman ini belum tersedia.</div>
+
+<script>
+// Link yang belum diisi (masih '#' atau placeholder LINK_...) menampilkan pesan, bukan membuka halaman kosong
+const toast = document.getElementById('toast');
+let toastTimer;
+document.querySelectorAll('.link-card').forEach(card => {
+    card.addEventListener('click', function (e) {
+        const href = (this.getAttribute('href') || '').trim();
+        if (href === '#' || href === '' || href.startsWith('LINK_')) {
+            e.preventDefault();
+            toast.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+        }
+    });
+});
+</script>
+
+</body>
+</html>

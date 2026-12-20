@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login | Manufaktur BBPVP Serang</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:#0b1654; --ink:#060b2e; --accent:#8fb0ff;
+  --steel:#4f77a8; --muted:#687391; --line:#e4e9f3;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  min-height:100vh;display:grid;place-items:center;padding:24px;
+  font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:var(--ink);
+  background:
+    radial-gradient(70% 50% at 85% -5%,rgba(79,119,168,.55),transparent 70%),
+    radial-gradient(60% 45% at -10% 100%,rgba(127,147,196,.28),transparent 70%),
+    var(--navy);
+  overflow:hidden;position:relative;
+}
+.watermark{
+  position:fixed;left:-2vw;bottom:-1vw;pointer-events:none;user-select:none;
+  font-size:clamp(4rem,17vw,12rem);font-weight:800;line-height:.8;
+  letter-spacing:-2px;white-space:nowrap;color:rgba(255,255,255,.05);
+}
+.orb{position:fixed;border:1px solid rgba(255,255,255,.1);border-radius:50%;pointer-events:none}
+.orb.one{width:360px;height:360px;top:-210px;right:12%}
+.orb.two{width:230px;height:230px;bottom:-140px;right:8%}
+.login-wrap{width:min(100%,440px);position:relative;z-index:1;animation:fadeUp .7s ease both}
+.brand{text-align:center;color:white;margin-bottom:28px}
+.logo{
+  width:72px;height:72px;margin:0 auto 18px;display:grid;place-items:center;
+  border-radius:22px;background:rgba(255,255,255,.09);
+  border:1px solid rgba(255,255,255,.16);color:var(--accent);
+  box-shadow:0 15px 40px rgba(0,0,0,.12)
+}
+.logo svg{width:38px;height:38px}
+.eyebrow{font-size:.68rem;font-weight:800;letter-spacing:2.2px;text-transform:uppercase;color:var(--accent);line-height:1.7}
+.brand h1{font-size:clamp(1.8rem,7vw,2.35rem);letter-spacing:-.045em;line-height:1.12;margin:8px 0 10px;font-weight:800}
+.brand h1 span{color:var(--accent)}
+.brand p{font-size:.82rem;line-height:1.6;opacity:.72}
+.login-card{
+  background:#fff;border:1px solid rgba(255,255,255,.7);border-radius:26px;
+  padding:34px;box-shadow:0 28px 70px rgba(0,0,0,.25)
+}
+.card-heading{margin-bottom:26px}
+.card-heading h2{font-size:1.45rem;letter-spacing:-.04em;font-weight:800;margin-bottom:7px}
+.card-heading p{font-size:.83rem;color:var(--muted);line-height:1.6}
+.field{margin-bottom:19px}
+.field label{display:block;font-size:.78rem;font-weight:700;margin-bottom:9px;color:#263252}
+.input-wrap{position:relative}
+.input-wrap input{
+  width:100%;height:52px;border:1.5px solid var(--line);border-radius:13px;
+  padding:0 15px 0 45px;font:600 .88rem "Plus Jakarta Sans",sans-serif;
+  color:var(--ink);outline:none;background:#fbfcff;transition:.2s
+}
+.input-wrap input:focus{border-color:var(--steel);background:#fff;box-shadow:0 0 0 4px rgba(143,176,255,.2)}
+.input-icon{position:absolute;left:15px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:#8290ad;pointer-events:none}
+.toggle-pass{
+  position:absolute;right:13px;top:50%;transform:translateY(-50%);border:0;
+  background:transparent;color:#75819b;cursor:pointer;padding:5px;display:grid;place-items:center
+}
+.toggle-pass svg{width:19px;height:19px}
+#password{padding-right:48px}
+.login-btn{
+  width:100%;height:52px;border:0;border-radius:13px;margin-top:5px;
+  background:var(--navy);color:#fff;font:800 .9rem "Plus Jakarta Sans",sans-serif;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;
+  box-shadow:0 10px 20px rgba(11,22,84,.18);transition:transform .2s,background .2s,box-shadow .2s
+}
+.login-btn:hover{background:#172875;transform:translateY(-2px);box-shadow:0 14px 25px rgba(11,22,84,.24)}
+.login-btn:active{transform:translateY(0)}
+.login-btn svg{width:18px;height:18px}
+.error{
+  display:none;margin:0 0 17px;padding:11px 13px;border-radius:11px;
+  background:#fff0f0;color:#b42332;font-size:.76rem;font-weight:700;line-height:1.5
+}
+.error.show{display:block;animation:shake .3s ease}
+.footer{text-align:center;color:rgba(255,255,255,.65);font-size:.7rem;margin-top:24px;line-height:1.8}
+.footer strong{color:#fff}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+@media(max-width:480px){
+  body{padding:20px}.login-card{padding:26px 22px;border-radius:22px}
+  .brand{margin-bottom:23px}.logo{width:64px;height:64px;border-radius:19px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="watermark" aria-hidden="true">MANUFAKTUR</div>
+<div class="orb one" aria-hidden="true"></div><div class="orb two" aria-hidden="true"></div>
+
+<main class="login-wrap">
+  <header class="brand">
+
+
+    <h1>Manufaktur<br><span>BBPVP Serang</span></h1>
+    <p style="font-size: 14px; color: white;">Halaman ini hanya bisa diakses oleh pegawai <br>manufaktur bbpvp serang</p>
+  </header>
+
+  <section class="login-card" aria-labelledby="login-title">
+    <div class="card-heading">
+      <h2 id="login-title">Selamat Datang</h2>
+      <p>Silakan masuk menggunakan akun administrator untuk melanjutkan.</p>
+    </div>
+
+    <div class="error" id="error" role="alert">Username atau password salah. Silakan coba lagi.</div>
+
+    <form id="loginForm">
+      <div class="field">
+        <label for="username">Username</label>
+        <div class="input-wrap">
+          <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c.5-4 3.5-6 8-6s7.5 2 8 6"/></svg>
+          <input id="username" name="username" type="text" placeholder="Masukkan username" autocomplete="username" required>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <div class="input-wrap">
+          <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/></svg>
+          <input id="password" name="password" type="password" placeholder="Masukkan password" autocomplete="current-password" required>
+          <button class="toggle-pass" type="button" id="togglePass" aria-label="Tampilkan password">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <button class="login-btn" type="submit">
+        <span>Masuk ke Dashboard</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+      </button>
+    </form>
+  </section>
+
+  <footer class="footer">
+    <strong>&copy; 2026 Kejuruan Manufaktur BBPVP Serang</strong><br>
+    Kompeten &bull; Produktif &bull; Profesional
+  </footer>
+</main>
+
+<script>
+const form = document.getElementById('loginForm');
+const username = document.getElementById('username');
+const password = document.getElementById('password');
+const error = document.getElementById('error');
+const togglePass = document.getElementById('togglePass');
+
+togglePass.addEventListener('click', () => {
+  const showing = password.type === 'text';
+  password.type = showing ? 'password' : 'text';
+  togglePass.setAttribute('aria-label', showing ? 'Tampilkan password' : 'Sembunyikan password');
+});
+
+form.addEventListener('submit', (event) => {
+  event.preventDefault();
+
+  if (username.value.trim() === 'admin' && password.value === '123') {
+    // Ganti dashboard.html jika halaman tujuan setelah login berbeda.
+    sessionStorage.setItem('manufakturLoggedIn', 'true');
+    window.location.href = 'dashboard.html';
+  } else {
+    error.classList.remove('show');
+    void error.offsetWidth;
+    error.classList.add('show');
+    password.value = '';
+    password.focus();
+  }
+});
+
+[username, password].forEach(input => {
+  input.addEventListener('input', () => error.classList.remove('show'));
+});
+</script>
+</body>
+</html>

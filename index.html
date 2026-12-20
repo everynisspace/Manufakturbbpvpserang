@@ -456,6 +456,164 @@
   .copy { max-width: 1250px; margin: 40px auto 0; padding-top: 20px; border-top: 1px solid rgba(255,255,255,.14); opacity: .6; font-size: .85rem; }
   @media (max-width: 860px) { .f-cols { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 520px) { .f-cols { grid-template-columns: 1fr; } }
+
+  /* =====================================================
+     LAYOUT BARU (gaya studio: hero melengkung + kata besar)
+     Warna & isi tidak diubah; blok ini menimpa layout lama.
+     ===================================================== */
+
+  /* --- navbar: logo | menu tengah | tombol kontak --- */
+  .nav { display: grid; grid-template-columns: 1fr auto 1fr; gap: 24px; }
+  .nav ul { justify-self: center; }
+  .nav a.nav-cta {
+    justify-self: end; display: inline-flex; align-items: center;
+    padding: 12px 34px; border-radius: 999px; font-size: .85rem; font-weight: 700;
+    border: 1.5px solid rgba(255,255,255,.75); opacity: 1;
+    transition: background .2s, color .2s;
+  }
+  .nav a.nav-cta:hover { background: #fff; color: var(--navy); }
+  .burger { justify-self: end; }
+  @media (max-width: 720px) {
+    .nav { grid-template-columns: 1fr auto auto; gap: 10px; }
+    .nav .ld-logo { font-size: 1.2rem; gap: 8px; }
+    .nav .ld-logo .gear { width: 28px; }
+    .nav a.nav-cta { padding: 9px 16px; font-size: .78rem; }
+  }
+
+  /* --- hero --- */
+  .hero-shell { background: #fbfcfd; }
+  .hero {
+    --pad: clamp(20px, 6vw, 80px);
+    min-height: 640px;
+    border-radius: 0 0 clamp(28px, 4.5vw, 64px) clamp(28px, 4.5vw, 64px);
+  }
+  .content { justify-content: flex-start; padding-top: clamp(104px, 15vh, 150px); max-width: 620px; }
+  .dots-deco { margin-bottom: 14px; }
+  .dots-deco i { width: 7px; height: 7px; }
+  .content h1 { font-size: clamp(2rem, 4vw, 3.4rem); line-height: 1.04; letter-spacing: -.035em; font-weight: 700; max-width: 540px; }
+  .content p { margin-top: 16px; max-width: 410px; font-weight: 500; font-size: clamp(.78rem, 1vw, .88rem); line-height: 1.55; color: rgba(255,255,255,.88); }
+  .btn { margin-top: 24px; gap: 28px; padding: 12px 20px 12px 26px; font-size: .9rem; }
+
+  .giant {
+    position: absolute; left: 0; right: 0; bottom: 0; z-index: 4;
+    height: calc(var(--fs, 16vw) * .74); overflow: hidden;
+    display: flex; justify-content: center; align-items: flex-end;
+    pointer-events: none; user-select: none;
+  }
+  .giant span {
+    display: block; white-space: nowrap; color: #fff; font-weight: 700;
+    font-size: var(--fs, 16vw); line-height: 1; letter-spacing: -.05em;
+    transform: translateY(.2em);
+  }
+
+  .peek {
+    position: absolute; z-index: 5; top: clamp(96px, 14vh, 130px); right: var(--pad);
+    width: clamp(210px, 21vw, 290px); aspect-ratio: 1.55; padding: 0; border: 0; cursor: pointer;
+    background: none; color: #fff; text-align: left; font-family: inherit;
+    transition: transform .25s;
+  }
+  .peek:hover { transform: translateY(-4px); }
+  .peek::before {
+    content: ""; position: absolute; left: 8%; right: 8%; bottom: -14px; height: 60%; z-index: -1;
+    border-radius: 0 0 18px 18px; background: rgba(255,255,255,.22); backdrop-filter: blur(6px);
+  }
+  .peek-in {
+    position: absolute; inset: 0; border-radius: 22px; overflow: hidden;
+    border: 2px solid rgba(255,255,255,.55); background: var(--navy) center/cover no-repeat;
+  }
+  .peek-in::before { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(6,11,46,.88), rgba(6,11,46,.15) 70%); }
+  .peek-tag {
+    position: absolute; z-index: 1; top: 12px; left: 14px; padding: 3px 12px; border-radius: 999px;
+    border: 1px solid rgba(255,255,255,.7); font-size: .68rem; font-weight: 700; backdrop-filter: blur(4px);
+  }
+  .peek-title {
+    position: absolute; z-index: 1; left: 14px; right: 14px; bottom: 12px;
+    font-size: .85rem; font-weight: 700; line-height: 1.25;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  @media (max-width: 720px) { .peek { display: none; } }
+
+  .indicators { left: var(--pad); transform: none; bottom: calc(var(--wordH, 12vw) + 24px); }
+  .counter { display: none; }
+
+  /* --- tentang kami: kalimat besar dua nada --- */
+  #tentang { padding-top: clamp(80px, 10vw, 150px); }
+  .about { display: block; max-width: 1250px; margin: 0 auto; padding-left: clamp(0px, 15vw, 230px); }
+  .about h2 { font-size: .85rem; font-weight: 700; letter-spacing: 0; color: #4f77a8; margin-bottom: 20px; }
+  .about p {
+    position: relative; margin-top: 0; max-width: 940px;
+    font-size: clamp(1.5rem, 3.1vw, 2.8rem); font-weight: 700; line-height: 1.16; letter-spacing: -.03em;
+  }
+  .about p::before {
+    content: ""; position: absolute; left: clamp(-56px, -4vw, -32px); top: .28em;
+    width: 28px; height: 28px; background: #4f77a8; clip-path: polygon(50.0% 0.0%, 62.6% 19.5%, 85.4% 14.6%, 80.5% 37.4%, 100.0% 50.0%, 80.5% 62.6%, 85.4% 85.4%, 62.6% 80.5%, 50.0% 100.0%, 37.4% 80.5%, 14.6% 85.4%, 19.5% 62.6%, 0.0% 50.0%, 19.5% 37.4%, 14.6% 14.6%, 37.4% 19.5%);
+  }
+  .about p .mute { color: rgba(11,22,84,.38); }
+  .about-img {
+    display: inline-block; width: 1.9em; height: .78em; aspect-ratio: auto; border-radius: 999px;
+    vertical-align: -.08em; margin: 0 .1em; box-shadow: none;
+  }
+  .a-foot { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-top: 48px; }
+  .a-foot .logos { margin-top: 0; }
+  .a-foot .t-btn { margin: 0; }
+  @media (max-width: 800px) { .about { padding-left: 0; } .about p::before { display: none; } }
+
+  /* --- kategori kelas: kartu portrait berundak --- */
+  #kelas { padding-bottom: clamp(100px, 14vw, 200px); }
+  #kelas .inner { grid-template-columns: 1fr; gap: 48px; }
+  #kelas .inner > div:first-child { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px 48px; flex-wrap: wrap; }
+  #kelas .sub { margin-top: 0; max-width: 340px; }
+  .cards { grid-template-columns: repeat(4, 1fr); align-items: start; gap: 18px; }
+  .card { aspect-ratio: 3/4; border-radius: 22px; justify-content: flex-start; text-align: left; }
+  .card:nth-child(even) { margin-top: clamp(28px, 6vw, 90px); }
+  .card .c-body { padding: 0 20px 22px; }
+  .card .c-title { font-size: clamp(1.05rem, 1.6vw, 1.4rem); line-height: 1.15; letter-spacing: -.02em; }
+  .card .c-title::before { content: ""; display: block; width: 9px; height: 9px; border-radius: 50%; background: #8fb0ff; margin-bottom: 14px; }
+  @media (max-width: 1000px) { .cards { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 520px) { .cards { grid-template-columns: 1fr; } .card:nth-child(even) { margin-top: 0; } .card { aspect-ratio: 4/3.4; } }
+
+  /* --- judul section besar di tengah --- */
+  #kelas h2, #galeri h2, #instruktur h2, #testimoni h2, #faq h2 {
+    font-size: clamp(2.4rem, 6vw, 5.2rem); font-weight: 700; letter-spacing: -.04em; line-height: 1.02;
+  }
+  #galeri, #instruktur, #testimoni, #faq { padding-top: clamp(80px, 10vw, 140px); }
+  .gallery { gap: 12px; }
+  .gal-item { border-radius: 18px; }
+  .t-card { border-radius: 22px; }
+
+  /* ===== PELATIHAN DIBUKA ===== */
+  #pelatihan { background: var(--navy); padding-top: clamp(80px, 10vw, 140px); }
+  #pelatihan h2 { text-align: center; font-size: clamp(2.4rem, 6vw, 5.2rem); font-weight: 700; letter-spacing: -.04em; line-height: 1.02; }
+  .p-sub { text-align: center; max-width: 560px; margin: 16px auto 0; font-weight: 500; line-height: 1.6; opacity: .75; }
+  .p-grid { max-width: 1150px; margin: 44px auto 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 18px; }
+  .p-card {
+    display: flex; flex-direction: column; gap: 18px; padding: 24px; border-radius: 22px;
+    background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12);
+    transition: transform .3s, background .3s, border-color .3s; animation: pIn .6s ease backwards;
+  }
+  .p-card:hover { transform: translateY(-6px); background: rgba(255,255,255,.11); border-color: rgba(143,176,255,.5); }
+  .p-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .p-batch { font-weight: 800; font-size: .78rem; letter-spacing: 2px; text-transform: uppercase; color: #8fb0ff; }
+  .p-status { font-size: .74rem; font-weight: 800; padding: 5px 12px; border-radius: 999px; background: #8fb0ff; color: var(--navy); white-space: nowrap; }
+  .p-status.soon { background: rgba(255,255,255,.16); color: #fff; }
+  .p-status.warn { background: #ffd479; }
+  .p-card h3 { font-size: clamp(1.15rem, 2vw, 1.4rem); font-weight: 800; line-height: 1.2; letter-spacing: -.02em; }
+  .p-meta { display: grid; gap: 14px; margin-top: auto; }
+  .p-row { display: flex; gap: 12px; align-items: flex-start; }
+  .p-row svg { width: 20px; height: 20px; flex: none; margin-top: 2px; fill: none; stroke: #8fb0ff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .p-row small { display: block; font-size: .72rem; font-weight: 500; opacity: .65; }
+  .p-row b { font-weight: 700; font-size: .95rem; line-height: 1.4; }
+  .p-btn {
+    display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    padding: 12px 14px 12px 22px; border-radius: 999px; background: var(--pill); color: var(--navy);
+    font-weight: 800; font-size: .9rem; text-decoration: none; transition: background .25s, gap .25s;
+  }
+  .p-btn svg { width: 18px; height: 18px; fill: currentColor; }
+  .p-btn:hover { background: #fff; gap: 22px; }
+  .p-empty { grid-column: 1 / -1; align-items: center; text-align: center; font-weight: 600; opacity: .8; animation: none; }
+  .p-empty:hover { transform: none; }
+  @keyframes pIn { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .p-card { animation: none; } }
 </style>
 </head>
 <body>
@@ -475,13 +633,16 @@ Manufaktur</div></div>
 
   <ul>
     <li><a href="#hero">Beranda</a></li>
-    <li><a href="#">Blog</a></li>
+ 
     <li><a href="#tentang">About</a></li>
     <li><a href="#kelas">Kelas</a></li>
+    <li><a href="#pelatihan">Pelatihan</a></li>
     <li><a href="#galeri">Galeri</a></li>
     <li><a href="#testimoni">Testimoni</a></li>
     <li><a href="#faq">FAQ</a></li>
+       <li><a href="#kontak">Kontak</a></li>
   </ul>
+  <a class="nav-cta" href="login.html">Dashboard</a>
   <button class="burger" aria-label="Buka menu" aria-expanded="false"><span></span><span></span><span></span></button>
 </header>
 
@@ -489,6 +650,7 @@ Manufaktur</div></div>
   GANTI FOTO: isi data-img dengan path foto kamu (mis. "img/cnc.jpg").
   Kalau foto belum ada, otomatis tampil background gradasi biru.
 -->
+<div class="hero-shell">
 <section class="hero" id="hero" aria-roledescription="carousel" aria-label="Slideshow Kejuruan Manufaktur">
     <div class="slide" data-img="Image/bbpvp.jpg" data-fallback="linear-gradient(135deg,#3a5a99,#16286b 60%,#070c33)">
     <div class="bg"></div>
@@ -552,18 +714,24 @@ Manufaktur</div></div>
 
   <div class="indicators" id="indicators"></div>
   <div class="counter" id="counter">01 / 05</div>
-</section>
 
+  <button class="peek" id="peek" type="button" aria-label="Slide berikutnya">
+    <span class="peek-in" id="peekImg"></span>
+    <span class="peek-tag" id="peekTag"></span>
+    <span class="peek-title" id="peekTitle"></span>
+  </button>
+
+  <div class="giant" aria-hidden="true"><span>manufaktur</span></div>
 </section>
+</div>
 
 <!-- ===== TENTANG KAMI ===== -->
 <section class="wrap" id="tentang">
   <div class="about">
-    <div class="about-img" data-img="Image/FotoBubut.JPG" role="img" aria-label="Foto kejuruan manufaktur"></div>
-
     <div>
       <h2>Tentang Kami</h2>
-      <p>Kejuruan Teknik Manufaktur di BBPVP Serang adalah bidang pelatihan vokasi milik Kementerian Ketenagakerjaan RI guna mencetak tenaga kerja siap pakai dan bersertifikasi.</p>
+      <p>Kejuruan Teknik Manufaktur di BBPVP Serang adalah bidang pelatihan <span class="about-img" data-img="Image/FotoBubut.JPG" role="img" aria-label="Foto kejuruan manufaktur"></span> vokasi milik Kementerian Ketenagakerjaan RI <span class="mute">guna mencetak tenaga kerja siap pakai dan bersertifikasi.</span></p>
+      <div class="a-foot">
       <div class="logos">
         <!-- Ganti dengan logo resmi: <img src="img/logo-kemnaker.png" alt="Kemnaker"> -->
         <span class="logo-ph"><img src="Image/kemnaker.png" alt="Kemnaker"> </span>
@@ -571,6 +739,7 @@ Manufaktur</div></div>
       </div>
 <div class="t-btn">
   <button id="openT" onclick="location.href='profil.html'">Profil kami<svg viewBox="0 0 24 24"><path d="M3 3l18 9-18 9 4-9z"/></svg></button></div>
+      </div>
     </div>
   </div>
   <div class="watermark" aria-hidden="true">MANUFAKTUR</div>
@@ -617,6 +786,16 @@ Manufaktur</div></div>
         </div>
       </article>
     </div>
+  </div>
+</section>
+
+<!-- ===== PELATIHAN DIBUKA ===== -->
+<section class="wrap" id="pelatihan">
+  <span class="eyebrow">Pendaftaran</span>
+  <h2>Pelatihan Dibuka</h2>
+  <p class="p-sub">Daftar pelatihan di Kejuruan Manufaktur yang sedang atau akan segera membuka pendaftaran.</p>
+  <div class="p-grid" id="pelatihanList" aria-live="polite">
+    <div class="p-card p-empty"><p>Memuat daftar pelatihan&hellip;</p></div>
   </div>
 </section>
 
@@ -713,6 +892,7 @@ Manufaktur</div></div>
         <li><a href="#">Blog</a></li>
         <li><a href="#tentang">About</a></li>
         <li><a href="#kelas">Kelas</a></li>
+    <li><a href="#pelatihan">Pelatihan</a></li>
         <li><a href="#testimoni">Testimoni</a></li>
       </ul>
     </div>
@@ -793,6 +973,27 @@ moveWatermark();
   const slides = [...hero.querySelectorAll('.slide')];
   const indBox = document.getElementById('indicators');
   const counter = document.getElementById('counter');
+  const peekImg = document.getElementById('peekImg');
+  const peekTag = document.getElementById('peekTag');
+  const peekTitle = document.getElementById('peekTitle');
+  const pad2 = n => String(n).padStart(2, '0');
+  // kartu kecil kanan atas = pratinjau slide berikutnya
+  function updatePeek() {
+    const k = (i + 1) % slides.length, nx = slides[k];
+    peekImg.style.backgroundImage = nx.querySelector('.bg').style.backgroundImage;
+    peekTag.textContent = pad2(k + 1) + ' / ' + pad2(slides.length);
+    peekTitle.textContent = nx.querySelector('h1').textContent;
+  }
+  // kata besar "manufaktur" disesuaikan selebar hero
+  function fitGiant() {
+    const s = hero.querySelector('.giant span');
+    s.style.fontSize = '100px';
+    const w = s.getBoundingClientRect().width;
+    const fs = 100 * (hero.clientWidth * 0.96) / w;
+    hero.style.setProperty('--fs', fs.toFixed(1) + 'px');
+    hero.style.setProperty('--wordH', (fs * 0.74).toFixed(1) + 'px');
+    s.style.fontSize = '';
+  }
   const DURATION = 4000;
   let i = 0, timer;
 
@@ -806,7 +1007,7 @@ moveWatermark();
     const src = s.dataset.img;
     if (src) {
       const img = new Image();
-      img.onload = () => { bg.style.backgroundImage = `url("${src}")`; };
+      img.onload = () => { bg.style.backgroundImage = `url("${src}")`; updatePeek(); };
       img.src = src;
     }
   });
@@ -827,6 +1028,7 @@ moveWatermark();
       d.classList.remove('active');
       if (k === i) { void d.offsetWidth; d.classList.add('active'); }
     });
+    updatePeek();
     counter.textContent = String(i + 1).padStart(2, '0') + ' / ' + String(slides.length).padStart(2, '0');
   }
   function restart() {
@@ -854,8 +1056,14 @@ moveWatermark();
     x0 = null;
   });
 
+  document.getElementById('peek').addEventListener('click', () => { go(i + 1); restart(); });
+
   go(0);
   restart();
+  fitGiant();
+  window.addEventListener('resize', fitGiant);
+  window.addEventListener('load', fitGiant);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitGiant);
 
   // foto opsional untuk section lain (dengan gradasi cadangan)
   document.querySelectorAll('.zoom, .about-img, .avatar').forEach(el => {
@@ -909,6 +1117,7 @@ async function loadTestimoni() {
   }
 }
 loadTestimoni();
+
 
   // ===== WhatsApp =====
   const WA_NUMBER = '62XXXXXXXXXX'; // GANTI dengan nomor WhatsApp resmi (format 62...)
@@ -1015,6 +1224,104 @@ loadTestimoni();
       ro.observe(el);
     });
   }
+})();
+</script>
+<script>
+/* ===== Pelatihan Dibuka — Google Sheet & Apps Script TERPISAH dari testimoni ===== */
+(function () {
+// Tempel URL /exec dari deployment Apps Script khusus pelatihan (lihat Code-pelatihan.gs)
+const PELATIHAN_ENDPOINT = 'https://script.google.com/macros/s/AKfycbw6K8Wij2FlhlSKzlROBoA3Wce8tbhwHaVGspprzKua791a5cHXX410DFsMUikAEHW6cw/exec';
+
+const pList = document.getElementById('pelatihanList');
+const P_ICON = {
+  cal: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>',
+  clock: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>'
+};
+const P_FMT = new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'short', year: 'numeric' });
+
+function pDate(v) {
+  const t = String(v || '').trim();
+  let m = t.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (m) return new Date(+m[1], +m[2] - 1, +m[3]);
+  m = t.match(/^(\d{1,2})[\/-](\d{1,2})[\/-](\d{4})/);
+  if (m) return new Date(+m[3], +m[2] - 1, +m[1]);
+  return null;
+}
+function pLink(u) {
+  const t = String(u || '').trim();
+  if (!t) return { href: '#kontak', ext: false };
+  try {
+    const url = new URL(t, location.href);
+    if (url.protocol !== 'http:' && url.protocol !== 'https:') return { href: '#kontak', ext: false };
+    return { href: t, ext: url.origin !== location.origin };
+  } catch (e) { return { href: '#kontak', ext: false }; }
+}
+function pRow(icon, label, value) {
+  const row = document.createElement('div'); row.className = 'p-row';
+  const ic = document.createElement('span'); ic.innerHTML = icon;
+  const box = document.createElement('div');
+  const sm = document.createElement('small'); sm.textContent = label;
+  const b = document.createElement('b'); b.textContent = value;
+  box.append(sm, b); row.append(ic, box);
+  return row;
+}
+function pStatus(start, end, today) {
+  if (!start || !end) return null;
+  if (today < start) return { text: 'Segera dibuka', cls: 'soon' };
+  const left = Math.round((end - today) / 86400000);
+  if (left === 0) return { text: 'Terakhir hari ini', cls: 'warn' };
+  if (left <= 7) return { text: 'Sisa ' + left + ' hari', cls: 'warn' };
+  return { text: 'Dibuka', cls: '' };
+}
+function pelatihanCard(d, today) {
+  const card = document.createElement('article'); card.className = 'p-card';
+  const top = document.createElement('div'); top.className = 'p-top';
+  const batch = document.createElement('span'); batch.className = 'p-batch';
+  batch.textContent = [d.batch ? 'Batch ' + d.batch : '', d.tahun].filter(Boolean).join(' \u00B7 ');
+  top.append(batch);
+  const st = pStatus(d._start, d._end, today);
+  if (st) { const s = document.createElement('span'); s.className = 'p-status ' + st.cls; s.textContent = st.text; top.append(s); }
+
+  const h = document.createElement('h3'); h.textContent = d.nama || '';
+  const meta = document.createElement('div'); meta.className = 'p-meta';
+  const range = d._start && d._end ? P_FMT.format(d._start) + ' \u2013 ' + P_FMT.format(d._end) : 'Segera diumumkan';
+  const dur = String(d.durasi || '').trim();
+  meta.append(pRow(P_ICON.cal, 'Pendaftaran', range));
+  if (dur) meta.append(pRow(P_ICON.clock, 'Durasi pelatihan', /^\d+$/.test(dur) ? dur + ' hari' : dur));
+
+  const lk = pLink(d.link);
+  const a = document.createElement('a'); a.className = 'p-btn'; a.href = lk.href;
+  if (lk.ext) { a.target = '_blank'; a.rel = 'noopener'; }
+  a.append(document.createTextNode('Selengkapnya'));
+  a.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 9-18 9 4-9z"/></svg>');
+
+  card.append(top, h, meta, a);
+  return card;
+}
+function pelatihanMessage(text) {
+  const c = document.createElement('div'); c.className = 'p-card p-empty';
+  const p = document.createElement('p'); p.textContent = text; c.append(p);
+  pList.replaceChildren(c);
+}
+async function loadPelatihan() {
+  if (!pList) return;
+  if (!PELATIHAN_ENDPOINT) { pelatihanMessage('Daftar pelatihan belum diatur.'); return; }
+  try {
+    const res = await fetch(PELATIHAN_ENDPOINT);
+    const json = await res.json();
+    if (!json.ok) throw new Error('bad response');
+    const today = new Date(); today.setHours(0, 0, 0, 0);
+    const items = json.data
+      .map(d => Object.assign({}, d, { _start: pDate(d.mulai), _end: pDate(d.selesai) }))
+      .filter(d => d.nama && !(d._end && d._end < today))
+      .sort((a, b) => (a._start || 0) - (b._start || 0));
+    if (!items.length) { pelatihanMessage('Belum ada pelatihan yang membuka pendaftaran saat ini.'); return; }
+    pList.replaceChildren(...items.map(d => pelatihanCard(d, today)));
+  } catch (err) {
+    pelatihanMessage('Daftar pelatihan belum dapat dimuat saat ini.');
+  }
+}
+loadPelatihan();
 })();
 </script>
 </body>
